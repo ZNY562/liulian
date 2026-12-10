@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#dcefff">
+  <meta name="description" content="浅蓝色朋友圈风格个人资料模板">
+  <title>榴莲 | 浅蓝朋友圈资料模板</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/background.jpg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <div class="blue-page">
+    <div class="blue-page__glow blue-page__glow--one" aria-hidden="true"></div>
+    <div class="blue-page__glow blue-page__glow--two" aria-hidden="true"></div>
+
+    <main class="profile-card">
+      <section class="profile-cover" aria-label="个人封面">
+        <img class="profile-cover__image" src="assets/background.jpg" alt="">
+        <div class="profile-cover__veil" aria-hidden="true"></div>
+
+        <div class="cover-bar">
+          <span class="cover-bar__index">01</span>
+          <div class="cover-bar__title">
+            <span>MY QUIET SPACE</span>
+            <strong>欢迎来到榴莲的小屋</strong>
+          </div>
+          <button id="bgm-toggle" class="cover-audio" type="button" aria-label="播放背景音乐：Ozora Crystal" aria-pressed="false">
+            <span class="cover-audio__orb">
+              <span id="bgm-toggle-icon" aria-hidden="true">▶</span>
+            </span>
+            <span class="cover-audio__label">
+              <small>BGM</small>
+              <strong>Ozora Crystal</strong>
+            </span>
+            <span class="cover-audio__bars" aria-hidden="true">
+              <i></i><i></i><i></i>
+            </span>
+          </button>
+        </div>
+
+        <div class="cover-message">
+          <span class="cover-message__line" aria-hidden="true"></span>
+          <div>
+            <p>在喧闹之外，留一小片安静给自己的星球。</p>
+            <span>KEEP A LITTLE BLUE FOR YOURSELF.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="identity" aria-labelledby="profile-name">
+        <div class="avatar-orbit">
+          <img class="avatar" src="assets/avatar.jpg" alt="榴莲的浅蓝色人物头像">
+          <span class="avatar-orbit__spark" aria-hidden="true">✦</span>
+        </div>
+
+        <div class="identity__body">
+          <div class="identity__topline">
+            <span>PERSONAL PROFILE</span>
+            <span class="identity__online"><i aria-hidden="true"></i> 在线</span>
+          </div>
+          <h1 id="profile-name">榴莲 <small>DURIAN</small></h1>
+          <p class="identity__meta">世界不过左眼到右眼的距离</p>
+          <div class="identity__tags" aria-label="个人标签">
+            <span>直</span>
+            <span>天秤座</span>
+            <span>INFP</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="skill-copy quote-player" aria-labelledby="skill-copy-title">
+        <div class="skill-copy__heading">
+          <span id="skill-copy-title">NOW PLAYING</span>
+          <span id="quote-track">TRACK 01 · ABOUT PEOPLE</span>
+        </div>
+        <div class="skill-copy__quote" aria-live="polite" aria-atomic="true">
+          <span aria-hidden="true">“</span>
+          <p id="skill-copy-text">珍惜珍惜你的人，放弃放弃你的人</p>
+          <span aria-hidden="true">”</span>
+        </div>
+
+        <div class="quote-player__timeline" aria-hidden="true">
+          <span id="quote-progress"></span>
+        </div>
+
+        <div class="quote-player__controls">
+          <button id="quote-prev" class="quote-control" type="button" aria-label="上一条文案">‹</button>
+          <button id="quote-toggle" class="quote-control quote-control--play" type="button" aria-label="暂停文案轮换" aria-pressed="false">
+            <span id="quote-toggle-icon" aria-hidden="true">Ⅱ</span>
+          </button>
+          <button id="quote-next" class="quote-control" type="button" aria-label="下一条文案">›</button>
+
+          <span class="quote-player__count" aria-label="文案序号">
+            <b id="quote-index">01</b>
+            <span>/ 03</span>
+          </span>
+
+          <span class="quote-player__bars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i>
+          </span>
+        </div>
+
+        <p id="quote-status" class="sr-only" aria-live="polite">正在自动轮换文案</p>
+      </section>
+
+      <section class="skills" aria-labelledby="skills-title">
+        <div class="section-heading">
+          <div>
+            <span>MY SKILLS</span>
+            <h2 id="skills-title">我能够帮助你吗</h2>
+          </div>
+          <span class="section-heading__count"><b>04</b> ITEMS</span>
+        </div>
+
+        <div class="skill-grid" aria-label="服务资料">
+          <a class="skill-card skill-card--link" href="personal-notice.html" aria-label="查看个人须知">
+            <span class="skill-card__number">01</span>
+            <span class="skill-card__symbol" aria-hidden="true">♡</span>
+            <span class="skill-card__body">
+              <strong>个人须知</strong>
+              <small>温柔剖析</small>
+            </span>
+            <span class="skill-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="skill-card skill-card--link" href="divination.html" aria-label="查看占卜详情：情绪留白日记">
+            <span class="skill-card__number">02</span>
+            <span class="skill-card__symbol" aria-hidden="true">◌</span>
+            <span class="skill-card__body">
+              <strong>占卜</strong>
+              <small>情绪留白日记</small>
+            </span>
+            <span class="skill-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="skill-card skill-card--link" href="tree-hole.html" aria-label="查看树洞详情">
+            <span class="skill-card__number">03</span>
+            <span class="skill-card__symbol" aria-hidden="true">⌁</span>
+            <span class="skill-card__body">
+              <strong>树洞</strong>
+              <small>倾听 · 分析</small>
+            </span>
+            <span class="skill-card__arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a class="skill-card skill-card--link" href="companion.html" aria-label="查看普陪详情">
+            <span class="skill-card__number">04</span>
+            <span class="skill-card__symbol" aria-hidden="true">✧</span>
+            <span class="skill-card__body">
+              <strong>普陪</strong>
+              <small>轻松 · 日常</small>
+            </span>
+            <span class="skill-card__arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+
+        <div class="profile-note">
+          <span>常驻团：弥冬·渡苦·惟初·烬墟</span>
+          <span class="profile-note__stars" aria-hidden="true">✦　✧　✦</span>
+        </div>
+      </section>
+
+      <footer class="profile-footer">
+        <span>FLOATING IN A SOFT BLUE MOMENT</span>
+        <span>请勿私自转载资料内容</span>
+      </footer>
+    </main>
+  </div>
+
+  <audio id="bgm-audio" src="assets/ozora-crystal.mp3" loop preload="metadata"></audio>
+  <script src="js/main.js"></script>
+  <script src="js/snow.js"></script>
+</body>
+</html>
