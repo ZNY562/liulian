@@ -13,7 +13,7 @@
 - `css/divination.css`：占卜详情页样式
 - `css/detail-page.css`：个人须知、树洞和普陪的共用详情页样式
 - `css/page-pager.css`：资料页的上一篇、下一篇导航样式
-- `js/main.js`：三段文案自动轮换与播放控制
+- `js/main.js`：主页面文案与背景音乐播放控制
 - `js/snow.js`：背景 Canvas 飘雪动画
 - `assets/avatar.jpg`：头像
 - `assets/background.jpg`：全屏背景
