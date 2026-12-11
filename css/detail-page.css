@@ -471,6 +471,53 @@ a {
   letter-spacing: 0.05em;
 }
 
+.tree-hole-style--copy {
+  gap: 9px;
+  text-align: left;
+}
+
+.tree-hole-style--copy p {
+  font-family: var(--sans);
+  font-size: 11px;
+  line-height: 1.8;
+  letter-spacing: 0.02em;
+}
+
+.tree-hole-review {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  margin-top: 11px;
+  padding: 13px 15px;
+  color: #456f86;
+  font-family: var(--serif);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  border: 1px solid rgba(104, 160, 188, 0.2);
+  border-radius: 15px;
+  background: rgba(230, 245, 253, 0.72);
+  transition: transform 160ms ease, border-color 160ms ease, background 160ms ease;
+}
+
+.tree-hole-review:hover {
+  transform: translateY(-1px);
+  color: #315d75;
+  border-color: rgba(91, 148, 177, 0.36);
+  background: rgba(246, 252, 255, 0.92);
+}
+
+.tree-hole-review:focus-visible {
+  outline: 3px solid rgba(80, 145, 178, 0.28);
+  outline-offset: 3px;
+}
+
+.tree-hole-review span:last-child {
+  color: var(--blue-deep);
+  font-size: 15px;
+}
+
 .detail-signature {
   margin-top: 15px;
   padding: 22px 18px;
