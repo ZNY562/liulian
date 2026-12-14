@@ -231,9 +231,8 @@
     }
 
     document.querySelectorAll("script[src]").forEach((script) => {
-      const src = script.getAttribute("src");
-      const normalizedSrc = src.split("/").pop();
-      if (normalizedSrc && normalizedSrc !== "site-router.js" && scripts.includes(normalizedSrc)) {
+      const normalizedSrc = script.getAttribute("src").split("/").pop();
+      if (normalizedSrc && normalizedSrc !== "site-router.js") {
         loadedScripts.add(normalizedSrc);
       }
     });
