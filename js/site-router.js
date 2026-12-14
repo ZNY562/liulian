@@ -66,10 +66,12 @@
   }
 
   function getHost() {
-    clearHost();
-    const host = document.createElement("div");
-    host.dataset.siteHost = "active";
-    document.body.insertBefore(host, document.getElementById("bgm-audio"));
+    let host = document.querySelector("[data-site-host]");
+    if (!host) {
+      host = document.createElement("div");
+      host.dataset.siteHost = "active";
+      document.body.insertBefore(host, document.getElementById("bgm-audio"));
+    }
     return host;
   }
 
@@ -108,6 +110,9 @@
     let response;
     const cachedHtml = file === initialFile ? initialHtml : null;
     let pageHtml = cachedHtml;
+
+    clearHost();
+    getHost();
 
     if (!pageHtml) {
       try {
