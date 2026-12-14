@@ -17,9 +17,7 @@
   const scripts = ["js/main.js", "js/snow.js"];
   const hasHistoryApi = window.history && typeof window.history.pushState === "function";
   const initialHtml = document.documentElement.outerHTML;
-  const bootstrapScripts = [...document.querySelectorAll("script[src]")].map((script) =>
-    script.getAttribute("src").split("/").pop()
-  );
+  const bootstrapScripts = ["site-router.js"];
   let initialFile = "index.html";
   let loadedScripts = new Set();
   let activeStylesheets = new Set();
