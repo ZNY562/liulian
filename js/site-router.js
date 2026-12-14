@@ -1,5 +1,5 @@
 (() => {
-  const audio = document.getElementById("bgm-audio");
+  let audio = document.getElementById("bgm-audio");
   const pages = [
     "index.html",
     "personal-notice.html",
@@ -76,10 +76,12 @@
 
   function moveInitialContentIntoHost() {
     const host = getHost();
-    const initialContent = document.querySelector(".blue-page, .detail-shell, .oracle-page");
-    if (initialContent && initialContent.parentElement !== host) {
-      host.appendChild(initialContent);
-    }
+    const persistedAudio = audio;
+    host.innerHTML = document.body.innerHTML;
+    host.querySelector("#bgm-audio")?.remove();
+    document.body.innerHTML = "";
+    document.body.appendChild(host);
+    document.body.appendChild(persistedAudio);
   }
 
   function setBodyClass(html) {
