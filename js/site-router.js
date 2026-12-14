@@ -17,6 +17,9 @@
   const scripts = ["js/main.js", "js/snow.js"];
   const hasHistoryApi = window.history && typeof window.history.pushState === "function";
   const initialHtml = document.documentElement.outerHTML;
+  const bootstrapScripts = [...document.querySelectorAll("script[src]")].map((script) =>
+    script.getAttribute("src").split("/").pop()
+  );
   let initialFile = "index.html";
   let loadedScripts = new Set();
   let activeStylesheets = new Set();
@@ -232,7 +235,7 @@
 
     document.querySelectorAll("script[src]").forEach((script) => {
       const normalizedSrc = script.getAttribute("src").split("/").pop();
-      if (normalizedSrc && normalizedSrc !== "site-router.js") {
+      if (normalizedSrc && normalizedSrc !== "site-router.js" && !bootstrapScripts.includes(normalizedSrc)) {
         loadedScripts.add(normalizedSrc);
       }
     });
