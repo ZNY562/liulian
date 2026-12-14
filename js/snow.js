@@ -1,27 +1,10 @@
 (() => {
-  const canvas = document.getElementById("snow-canvas");
-  if (!(canvas instanceof HTMLCanvasElement)) {
-    return;
-  }
-
-  const context = canvas.getContext("2d");
-  if (!context) {
-    return;
-  }
-
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const snowColors = [
     "255, 255, 255",
     "226, 245, 255",
     "201, 233, 250"
   ];
-
-  let width = 0;
-  let height = 0;
-  let pixelRatio = 1;
-  let particles = [];
-  let animationFrame = 0;
-  let previousTime = 0;
+  let state = null;
 
   function randomBetween(minimum, maximum) {
     return minimum + Math.random() * (maximum - minimum);
@@ -37,37 +20,23 @@
     particle.phase = randomBetween(0, Math.PI * 2);
     particle.opacity = randomBetween(0.34, 0.88);
     particle.color = snowColors[Math.floor(Math.random() * snowColors.length)];
-    particle.x = randomBetween(-12, width + 12);
+    particle.x = randomBetween(-12, state.width + 12);
     particle.y = startAnywhere
-      ? randomBetween(0, height)
-      : randomBetween(-height * 0.18, -particle.length);
+      ? randomBetween(0, state.height)
+      : randomBetween(-state.height * 0.18, -particle.length);
   }
 
   function createParticles() {
-    const targetCount = Math.max(58, Math.min(160, Math.round((width * height) / 13500)));
-    particles = Array.from({ length: targetCount }, () => {
+    const targetCount = Math.max(58, Math.min(160, Math.round((state.width * state.height) / 13500)));
+    state.particles = Array.from({ length: targetCount }, () => {
       const particle = {};
       resetParticle(particle, true);
       return particle;
     });
   }
 
-  function resizeCanvas() {
-    width = window.innerWidth;
-    height = window.innerHeight;
-    pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
-
-    createParticles();
-    if (reduceMotion) {
-      drawSnow(performance.now(), 0);
-    }
-  }
-
   function drawSnow(time, delta) {
+    const { context, width, height, particles } = state;
     context.clearRect(0, 0, width, height);
     context.lineCap = "round";
 
@@ -118,42 +87,93 @@
   }
 
   function animate(time) {
-    if (!previousTime) {
-      previousTime = time;
-    }
-
-    const delta = Math.min((time - previousTime) / 16.667, 2.2);
-    previousTime = time;
-    drawSnow(time, delta);
-    animationFrame = window.requestAnimationFrame(animate);
-  }
-
-  function startAnimation() {
-    if (reduceMotion || animationFrame) {
+    if (!state || !state.animationFrame) {
       return;
     }
 
-    previousTime = 0;
-    animationFrame = window.requestAnimationFrame(animate);
+    if (!state.previousTime) {
+      state.previousTime = time;
+    }
+
+    const delta = Math.min((time - state.previousTime) / 16.667, 2.2);
+    state.previousTime = time;
+    drawSnow(time, delta);
+    state.animationFrame = window.requestAnimationFrame(animate);
   }
 
-  function stopAnimation() {
-    if (animationFrame) {
-      window.cancelAnimationFrame(animationFrame);
-      animationFrame = 0;
+  function resizeCanvas() {
+    if (!state) {
+      return;
+    }
+
+    state.width = window.innerWidth;
+    state.height = window.innerHeight;
+    state.pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+    state.canvas.width = Math.round(state.width * state.pixelRatio);
+    state.canvas.height = Math.round(state.height * state.pixelRatio);
+    state.context.setTransform(state.pixelRatio, 0, 0, state.pixelRatio, 0, 0);
+    createParticles();
+
+    if (state.reduceMotion) {
+      drawSnow(performance.now(), 0);
     }
   }
+
+  function stopSnow() {
+    if (state?.animationFrame) {
+      window.cancelAnimationFrame(state.animationFrame);
+    }
+    state = null;
+  }
+
+  window.initSnow = () => {
+    const canvas = document.getElementById("snow-canvas");
+    if (!(canvas instanceof HTMLCanvasElement)) {
+      stopSnow();
+      return;
+    }
+
+    const context = canvas.getContext("2d");
+    if (!context || (state && state.canvas === canvas)) {
+      return;
+    }
+
+    stopSnow();
+    state = {
+      canvas,
+      context,
+      reduceMotion: window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+      width: 0,
+      height: 0,
+      pixelRatio: 1,
+      particles: [],
+      animationFrame: 0,
+      previousTime: 0
+    };
+    resizeCanvas();
+    drawSnow(performance.now(), 0);
+
+    if (!state.reduceMotion) {
+      state.animationFrame = window.requestAnimationFrame(animate);
+    }
+  };
 
   window.addEventListener("resize", resizeCanvas, { passive: true });
   document.addEventListener("visibilitychange", () => {
+    if (!state) {
+      return;
+    }
+
     if (document.hidden) {
-      stopAnimation();
-    } else {
-      startAnimation();
+      if (state.animationFrame) {
+        window.cancelAnimationFrame(state.animationFrame);
+        state.animationFrame = 0;
+      }
+    } else if (!state.reduceMotion && !state.animationFrame) {
+      state.previousTime = 0;
+      state.animationFrame = window.requestAnimationFrame(animate);
     }
   });
 
-  resizeCanvas();
-  drawSnow(performance.now(), 0);
-  startAnimation();
+  window.initSnow();
 })();

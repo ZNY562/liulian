@@ -1,16 +1,25 @@
-const bgmAudio = document.getElementById("bgm-audio");
-const bgmToggle = document.getElementById("bgm-toggle");
-const bgmToggleIcon = document.getElementById("bgm-toggle-icon");
-const quotePlayer = document.querySelector(".quote-player");
-const quoteProgress = document.getElementById("quote-progress");
-const quoteStatus = document.getElementById("quote-status");
-const quoteToggle = document.getElementById("quote-toggle");
-const quoteToggleIcon = document.getElementById("quote-toggle-icon");
-const quotePrevious = document.getElementById("quote-prev");
-const quoteNext = document.getElementById("quote-next");
+(() => {
+  const bgmAudio = document.getElementById("bgm-audio");
+  if (!bgmAudio) {
+    return;
+  }
 
-if (bgmAudio) {
+  function getControls() {
+    return {
+      bgmToggle: document.getElementById("bgm-toggle"),
+      bgmToggleIcon: document.getElementById("bgm-toggle-icon"),
+      quotePlayer: document.querySelector(".quote-player"),
+      quoteProgress: document.getElementById("quote-progress"),
+      quoteStatus: document.getElementById("quote-status"),
+      quoteToggle: document.getElementById("quote-toggle"),
+      quoteToggleIcon: document.getElementById("quote-toggle-icon"),
+      quotePrevious: document.getElementById("quote-prev"),
+      quoteNext: document.getElementById("quote-next")
+    };
+  }
+
   function setProgress(value) {
+    const { quoteProgress } = getControls();
     if (!quoteProgress) {
       return;
     }
@@ -20,28 +29,30 @@ if (bgmAudio) {
   }
 
   function renderAudioState(isPlaying) {
-    if (bgmToggle && bgmToggleIcon) {
-      bgmToggle.classList.toggle("is-playing", isPlaying);
-      bgmToggle.setAttribute("aria-pressed", String(isPlaying));
-      bgmToggle.setAttribute(
+    const controls = getControls();
+
+    if (controls.bgmToggle && controls.bgmToggleIcon) {
+      controls.bgmToggle.classList.toggle("is-playing", isPlaying);
+      controls.bgmToggle.setAttribute("aria-pressed", String(isPlaying));
+      controls.bgmToggle.setAttribute(
         "aria-label",
         isPlaying ? "暂停背景音乐：Ozora Crystal" : "播放背景音乐：Ozora Crystal"
       );
-      bgmToggleIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+      controls.bgmToggleIcon.textContent = isPlaying ? "Ⅱ" : "▶";
     }
 
-    if (quotePlayer && quoteToggle && quoteToggleIcon) {
-      quotePlayer.classList.toggle("is-paused", !isPlaying);
-      quoteToggle.setAttribute("aria-pressed", String(isPlaying));
-      quoteToggle.setAttribute(
+    if (controls.quotePlayer && controls.quoteToggle && controls.quoteToggleIcon) {
+      controls.quotePlayer.classList.toggle("is-paused", !isPlaying);
+      controls.quoteToggle.setAttribute("aria-pressed", String(isPlaying));
+      controls.quoteToggle.setAttribute(
         "aria-label",
         isPlaying ? "暂停背景音乐：Ozora Crystal" : "播放背景音乐：Ozora Crystal"
       );
-      quoteToggleIcon.textContent = isPlaying ? "Ⅱ" : "▶";
+      controls.quoteToggleIcon.textContent = isPlaying ? "Ⅱ" : "▶";
     }
 
-    if (quoteStatus) {
-      quoteStatus.textContent = isPlaying ? "背景音乐正在播放" : "背景音乐已暂停";
+    if (controls.quoteStatus) {
+      controls.quoteStatus.textContent = isPlaying ? "背景音乐正在播放" : "背景音乐已暂停";
     }
   }
 
@@ -60,6 +71,7 @@ if (bgmAudio) {
         await bgmAudio.play();
       } catch {
         renderAudioState(false);
+        const { quoteStatus } = getControls();
         if (quoteStatus) {
           quoteStatus.textContent = "浏览器暂时无法播放音乐，请再次点击";
         }
@@ -68,6 +80,8 @@ if (bgmAudio) {
     }
 
     bgmAudio.pause();
+    window.sessionStorage.removeItem("liulian-bgm-active");
+    window.siteRouter?.hidePlaybackPrompt?.();
   }
 
   function seekAudio(offsetSeconds) {
@@ -83,10 +97,15 @@ if (bgmAudio) {
     updateAudioProgress();
   }
 
-  bgmToggle?.addEventListener("click", toggleBgm);
-  quoteToggle?.addEventListener("click", toggleBgm);
-  quotePrevious?.addEventListener("click", () => seekAudio(-10));
-  quoteNext?.addEventListener("click", () => seekAudio(10));
+  window.initMainPage = () => {
+    const controls = getControls();
+    controls.bgmToggle?.addEventListener("click", toggleBgm);
+    controls.quoteToggle?.addEventListener("click", toggleBgm);
+    controls.quotePrevious?.addEventListener("click", () => seekAudio(-10));
+    controls.quoteNext?.addEventListener("click", () => seekAudio(10));
+    renderAudioState(!bgmAudio.paused);
+    updateAudioProgress();
+  };
 
   bgmAudio.addEventListener("play", () => renderAudioState(true));
   bgmAudio.addEventListener("pause", () => renderAudioState(false));
@@ -96,11 +115,11 @@ if (bgmAudio) {
   bgmAudio.addEventListener("durationchange", updateAudioProgress);
   bgmAudio.addEventListener("error", () => {
     renderAudioState(false);
+    const { quoteStatus } = getControls();
     if (quoteStatus) {
       quoteStatus.textContent = "背景音乐加载失败";
     }
   });
 
-  renderAudioState(false);
-  updateAudioProgress();
-}
+  window.initMainPage();
+})();
