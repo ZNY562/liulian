@@ -16,7 +16,6 @@
   };
   const scripts = ["js/main.js", "js/snow.js"];
   const hasHistoryApi = window.history && typeof window.history.pushState === "function";
-  const initialHtml = document.documentElement.outerHTML;
   let initialFile = "index.html";
   let loadedScripts = new Set();
   let activeStylesheets = new Set();
@@ -116,11 +115,7 @@
 
   async function renderPage(file) {
     let response;
-    const cachedHtml = file === initialFile ? initialHtml : null;
-    let pageHtml = cachedHtml;
-
-    clearHost();
-    getHost();
+    let pageHtml = null;
 
     if (!pageHtml) {
       try {
@@ -136,6 +131,9 @@
       }
       pageHtml = await response.text();
     }
+
+    clearHost();
+    getHost();
 
     const parsedDocument = new DOMParser().parseFromString(pageHtml, "text/html");
     const host = getHost();
