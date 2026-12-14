@@ -17,7 +17,6 @@
   const scripts = ["js/main.js", "js/snow.js"];
   const hasHistoryApi = window.history && typeof window.history.pushState === "function";
   const initialHtml = document.documentElement.outerHTML;
-  const bootstrapScripts = ["site-router.js"];
   let initialFile = "index.html";
   let loadedScripts = new Set();
   let activeStylesheets = new Set();
@@ -66,6 +65,14 @@
     document.querySelectorAll("[data-site-host]").forEach((host) => host.remove());
   }
 
+  function getHost() {
+    clearHost();
+    const host = document.createElement("div");
+    host.dataset.siteHost = "active";
+    document.body.insertBefore(host, document.getElementById("bgm-audio"));
+    return host;
+  }
+
   function setBodyClass(html) {
     const pageClass = html.body?.getAttribute("class") || "";
     document.body.className = `${pageClass} site-router-active`.trim();
@@ -83,7 +90,6 @@
 
     host.innerHTML = "";
     host.appendChild(bluePage);
-    document.body.insertBefore(host, document.getElementById("bgm-audio"));
     return true;
   }
 
@@ -95,7 +101,6 @@
 
     host.innerHTML = "";
     host.appendChild(content);
-    document.body.insertBefore(host, document.getElementById("bgm-audio"));
     return true;
   }
 
@@ -120,8 +125,7 @@
     }
 
     const parsedDocument = new DOMParser().parseFromString(pageHtml, "text/html");
-    const host = document.createElement("div");
-    host.dataset.siteHost = file;
+    const host = getHost();
     host.innerHTML = parsedDocument.body.innerHTML;
 
     const favicon = parsedDocument.querySelector('link[rel="icon"]');
@@ -141,8 +145,6 @@
     }
     neededStylesheets.forEach(addStylesheetIfMissing);
 
-    clearHost();
-
     let rendered;
 
     if (file === "index.html") {
@@ -154,7 +156,6 @@
       } else {
         host.innerHTML = "";
         host.appendChild(content);
-        document.body.insertBefore(host, document.getElementById("bgm-audio"));
         rendered = true;
       }
     } else {
@@ -233,7 +234,7 @@
 
     document.querySelectorAll("script[src]").forEach((script) => {
       const normalizedSrc = script.getAttribute("src").split("/").pop();
-      if (normalizedSrc && normalizedSrc !== "site-router.js" && !bootstrapScripts.includes(normalizedSrc)) {
+      if (normalizedSrc && normalizedSrc !== "site-router.js") {
         loadedScripts.add(normalizedSrc);
       }
     });
