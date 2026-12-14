@@ -15,6 +15,7 @@
     "companion.html": "普陪 | 榴莲"
   };
   const scripts = ["js/main.js", "js/snow.js"];
+  const pageCache = window.sitePages || {};
   const hasHistoryApi = window.history && typeof window.history.pushState === "function";
   let initialFile = "index.html";
   let loadedScripts = new Set();
@@ -119,22 +120,21 @@
   }
 
   async function renderPage(file) {
-    let response;
-    let pageHtml = null;
+    let pageHtml = pageCache[file];
 
     if (!pageHtml) {
       try {
-        response = await fetch(file, { cache: "no-store" });
+        const response = await fetch(file, { cache: "no-store" });
+        if (!response.ok) {
+          window.location.assign(file);
+          return;
+        }
+        pageHtml = await response.text();
+        pageCache[file] = pageHtml;
       } catch {
         window.location.assign(file);
         return;
       }
-
-      if (!response.ok) {
-        window.location.assign(file);
-        return;
-      }
-      pageHtml = await response.text();
     }
 
     clearHost();
