@@ -75,6 +75,14 @@
     return host;
   }
 
+  function moveInitialContentIntoHost() {
+    const host = getHost();
+    const initialContent = document.querySelector(".blue-page, .detail-shell, .oracle-page");
+    if (initialContent && initialContent.parentElement !== host) {
+      host.appendChild(initialContent);
+    }
+  }
+
   function setBodyClass(html) {
     const pageClass = html.body?.getAttribute("class") || "";
     document.body.className = `${pageClass} site-router-active`.trim();
@@ -191,6 +199,10 @@
     initialFile = currentFile();
     const hasPersistentAudio = Boolean(audio);
     const canUseRouter = hasHistoryApi && hasPersistentAudio;
+
+    if (canUseRouter) {
+      moveInitialContentIntoHost();
+    }
 
     document.querySelectorAll('a[href$=".html"]').forEach((link) => {
       const href = link.getAttribute("href");
