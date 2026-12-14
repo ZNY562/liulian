@@ -77,8 +77,11 @@
   function moveInitialContentIntoHost() {
     const host = getHost();
     const persistedAudio = audio;
-    host.innerHTML = document.body.innerHTML;
-    host.querySelector("#bgm-audio")?.remove();
+    const initialContent = document.querySelector(".blue-page, .detail-shell, .oracle-page");
+    if (initialContent) {
+      host.innerHTML = "";
+      host.appendChild(initialContent);
+    }
     document.body.innerHTML = "";
     document.body.appendChild(host);
     document.body.appendChild(persistedAudio);
